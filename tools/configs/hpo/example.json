@@ -1,0 +1,5 @@
+{
+  "model": "resnet",
+  "model_name": "low_res_resnet18",
+  "knowledge_distillation": false
+}

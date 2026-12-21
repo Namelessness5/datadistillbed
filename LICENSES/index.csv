@@ -1,0 +1,25 @@
+project,paths,upstream_license,local_license
+BEiT,case_studies/ConvNextRoadmap/,https://github.com/microsoft/unilm/blob/master/LICENSE,LICENSES/BEiT
+CIFAR-ZOO,networks.py | att_networks.py,https://github.com/BIGBALLON/CIFAR-ZOO/blob/master/LICENSE,LICENSES/CIFAR-ZOO
+ConvNeXt,case_studies/ConvNextRoadmap/,https://github.com/facebookresearch/ConvNeXt/blob/main/LICENSE,case_studies/ConvNextRoadmap/LICENSE
+CV-DD,domainbed/networks.py | origin_exp/code/domainbed/networks.py,https://github.com/Jiacheng8/CV-DD/blob/main/LICENSE,LICENSES/CV-DD
+DatasetCondensation,networks.py | utils.py | att_networks.py,https://github.com/VICO-UoE/DatasetCondensation/blob/master/LICENSE,LICENSE
+DeiT,case_studies/ConvNextRoadmap/,https://github.com/facebookresearch/deit/blob/main/LICENSE,LICENSES/DeiT
+DiffAugment,utils.py,https://github.com/mit-han-lab/data-efficient-gans/blob/master/LICENSE.txt,LICENSES/DiffAugment
+DomainBed,domainbed/ | origin_exp/code/domainbed/,https://github.com/facebookresearch/DomainBed/blob/main/LICENSE,LICENSES/DomainBed
+Efficient-Dataset-Condensation,domainbed/networks.py | origin_exp/code/domainbed/networks.py,https://github.com/snu-mllab/Efficient-Dataset-Condensation/blob/main/License,LICENSES/Efficient-Dataset-Condensation
+EfficientNet,case_studies/eff/EfficientNet-PyTorch-master/ | case_studies/eff/efficientnet_pytorch/,https://github.com/lukemelas/EfficientNet-PyTorch/blob/master/LICENSE,case_studies/eff/EfficientNet-PyTorch-master/LICENSE
+mmcv,case_studies/ConvNextRoadmap/object_detection/ | case_studies/ConvNextRoadmap/semantic_segmentation/,https://github.com/open-mmlab/mmcv/blob/v1.4.0/LICENSE,LICENSES/mmcv
+mmdetection,case_studies/ConvNextRoadmap/object_detection/,https://github.com/open-mmlab/mmdetection/blob/v2.18.0/LICENSE,LICENSES/mmdetection
+mmsegmentation,case_studies/ConvNextRoadmap/semantic_segmentation/,https://github.com/open-mmlab/mmsegmentation/blob/v0.20.0/LICENSE,LICENSES/mmsegmentation
+MTT,att_networks.py,https://github.com/GeorgeCazenavette/mtt-distillation/blob/main/LICENSE.txt,LICENSES/MTT
+pytorch-cifar,networks.py | att_networks.py,https://github.com/kuangliu/pytorch-cifar/blob/master/LICENSE,LICENSES/pytorch-cifar
+pytorch-examples,case_studies/eff/EfficientNet-PyTorch-master/examples/imagenet/main.py,https://github.com/pytorch/examples/blob/main/LICENSE,LICENSES/pytorch-examples
+pytorch-generative,domainbed/lib/misc.py | origin_exp/code/domainbed/lib/misc.py,https://github.com/EugenHotaj/pytorch-generative/blob/master/LICENSE,LICENSES/pytorch-generative
+RepDistiller,domainbed/networks.py | origin_exp/code/domainbed/networks.py,https://github.com/HobbitLong/RepDistiller/blob/master/LICENSE,LICENSES/RepDistiller
+SETR,case_studies/ConvNextRoadmap/semantic_segmentation/,https://github.com/fudan-zvg/SETR/blob/main/LICENSE,LICENSES/SETR
+Swin-Detection,case_studies/ConvNextRoadmap/object_detection/,https://github.com/SwinTransformer/Swin-Transformer-Object-Detection/blob/master/LICENSE,LICENSES/Swin-Detection
+Swin-Transformer,case_studies/ConvNextRoadmap/object_detection/ | case_studies/ConvNextRoadmap/semantic_segmentation/,https://github.com/microsoft/Swin-Transformer/blob/main/LICENSE,LICENSES/Swin-Transformer
+timm,case_studies/ConvNextRoadmap/,https://github.com/huggingface/pytorch-image-models/blob/main/LICENSE,LICENSES/timm
+wide-resnet,domainbed/lib/wide_resnet.py | origin_exp/code/domainbed/lib/wide_resnet.py,https://github.com/meliketoy/wide-resnet.pytorch/blob/master/LICENSE,LICENSES/wide-resnet
+XCiT,case_studies/ConvNextRoadmap/semantic_segmentation/,https://github.com/facebookresearch/xcit/blob/main/LICENSE,LICENSES/DeiT

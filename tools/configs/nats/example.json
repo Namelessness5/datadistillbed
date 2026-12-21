@@ -1,0 +1,4 @@
+{
+  "model": "nats",
+  "knowledge_distillation": false
+}

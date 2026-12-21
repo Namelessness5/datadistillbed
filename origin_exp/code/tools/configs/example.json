@@ -1,0 +1,8 @@
+{
+  "model": "convnet",
+  "model_name": "convnet",
+  "pretrained": false,
+  "use_NAS_model": false,
+  "knowledge_distillation": false,
+  "teacher_model_path": ""
+}
