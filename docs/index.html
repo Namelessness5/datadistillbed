@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In Search of Lost Consistency in Dataset Distillation | DataDistillBed</title>
+  <meta name="description" content="Does dataset distillation truly deliver on its promise? We compare accuracy at matched training budgets and test whether distilled data preserve model rankings.">
+  <link rel="canonical" href="https://namelessness5.github.io/datadistillbed/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DataDistillBed">
+  <meta property="og:title" content="In Search of Lost Consistency in Dataset Distillation">
+  <meta property="og:description" content="Does dataset distillation truly deliver on its promise? We study the cost of training a single model and the reliability of choosing among many.">
+  <meta property="og:url" content="https://namelessness5.github.io/datadistillbed/">
+  <meta property="og:image" content="https://namelessness5.github.io/datadistillbed/assets/social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="In Search of Lost Consistency in Dataset Distillation, ICLR 2027. Median rank correlations at 50 images per class are 0.83 for hyperparameters and 0.52 for architectures.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://namelessness5.github.io/datadistillbed/assets/social.png">
+  <meta name="twitter:image:alt" content="In Search of Lost Consistency in Dataset Distillation, ICLR 2027. Median rank correlations at 50 images per class are 0.83 for hyperparameters and 0.52 for architectures.">
+  <meta name="citation_title" content="In Search of Lost Consistency in Dataset Distillation">
+  <meta name="citation_author" content="Dingcheng Duan">
+  <meta name="citation_author" content="Haoyang Liu">
+  <meta name="citation_author" content="Weichen Zhou">
+  <meta name="citation_author" content="Kaijie Zhu">
+  <meta name="citation_author" content="Yilin Xia">
+  <meta name="citation_author" content="Nuno Vasconcelos">
+  <meta name="citation_author" content="Yijiang Li">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_pdf_url" content="https://namelessness5.github.io/datadistillbed/paper.pdf">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.interactive, #menu { display: none !important; }</style></noscript>
+  <script src="measurements.js" defer></script>
+  <script src="ranking.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to overview</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="file" viewBox="0 0 24 24">
+      <path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11ZM14 2.5v6h6M8 12.5h8m-8 4h6"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+    </symbol>
+    <symbol id="link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/>
+    </symbol>
+    <symbol id="up" viewBox="0 0 24 24">
+      <path d="M12 21V3M4 11l8-8 8 8"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="25" height="25">DataDistillBed</a>
+      <nav aria-label="Main" id="nav">
+        <a href="#overview">Overview</a>
+        <a href="#accuracy">Accuracy</a>
+        <a href="#results">Consistency</a>
+        <a href="#case-studies">Case studies</a>
+        <a href="#search">Search</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <header class="hero">
+      <div class="conference">ICLR 2027</div>
+      <h1>In Search of <span>Lost Consistency</span> <br>in Dataset Distillation</h1>
+      <div class="authors">
+        <span><a href="https://openreview.net/profile?id=~Dingcheng_Duan1">Dingcheng Duan</a><sup>1*</sup></span>
+        <span><a href="https://liu-hy.github.io/">Haoyang Liu</a><sup>2*</sup></span>
+        <span><a href="https://zhou-weichen.github.io/">Weichen Zhou</a><sup>3</sup></span>
+        <span><a href="https://kaijiezhu11.github.io/">Kaijie Zhu</a><sup>4</sup></span>
+        <span><a href="https://yilinxia.com/">Yilin Xia</a><sup>2</sup></span>
+        <span><a href="https://vision.ucsd.edu/people/vasconcelos">Nuno Vasconcelos</a><sup>1</sup></span>
+        <span><a href="https://williamium3000.github.io/">Yijiang Li</a><sup>1†</sup></span>
+      </div>
+      <div class="schools">
+        <span><sup>1</sup>UC San Diego</span>
+        <span><sup>2</sup>University of Illinois Urbana-Champaign</span>
+        <span><sup>3</sup>University of Toyama</span>
+        <span><sup>4</sup>University of California, Santa Barbara</span>
+      </div>
+      <div class="roles"><span><sup>*</sup>Equal contribution</span> <span><sup>†</sup>Project lead</span></div>
+      <div class="actions">
+        <a href="paper.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper
+        </a>
+        <a href="https://github.com/Namelessness5/datadistillbed">
+          <img width="17" height="17" alt="" src="assets/github.svg">Code
+        </a>
+        <a href="https://huggingface.co/datasets/Passenger555/datadistillbed">
+          <img width="20" height="19" alt="" src="assets/huggingface.svg">Dataset
+        </a>
+        <a href="#citation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v2c-3 1-4.5 3-4.5 5H9v7H2v-6c0-4 2-7 7-8Zm13 0v2c-3 1-4.5 3-4.5 5H22v7h-7v-6c0-4 2-7 7-8Z" fill="currentColor" stroke="none"/></svg>BibTeX
+        </a>
+      </div>
+    </header>
+
+    <section id="overview">
+      <h2>Does DD truly deliver on its promise?</h2>
+      <p class="lead">Dataset distillation (DD) aims to match <a href="#accuracy">full-data accuracy</a> at a fraction of the training cost. Even when every model scores lower, a small synthetic dataset can still <a href="#results">guide model selection</a>.</p>
+      <figure class="plate overview">
+        <div class="overview-art">
+          <a class="zoom" href="assets/figures/overview.svg" aria-label="View full figure 1">
+            <img src="assets/figures/overview.svg" width="1940" height="1250" fetchpriority="high"
+                 alt="DataDistillBed compares full and distilled rankings. The schematic shows how a ranking can change, how consistency can plateau as accuracy rises, and how two architecture design decisions transfer.">
+          </a>
+          <div class="example interactive" role="group" aria-label="Figure 1b. Try a different ranking" hidden>
+            <div class="example-body">
+              <div class="order">
+                <div class="order-head" aria-hidden="true"><span>Full</span><span>Distilled</span></div>
+                <div class="candidates">
+                  <svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
+              </div>
+              <div class="readout" aria-hidden="true">
+                <div>Spearman’s ρ</div>
+                <b id="rho"></b>
+                <div class="scale"><i></i><span>−1</span><span>0</span><span>1</span></div>
+                <div>Top choice</div>
+                <div id="winner"></div>
+              </div>
+            </div>
+            <div class="example-tools">
+              <span id="hint">Drag or tap two to swap</span>
+              <button type="button" id="align" aria-label="Match the full-data order" title="Match the full-data order">Match</button>
+              <button type="button" id="reset" aria-label="Reset to the ranking in Figure 1b" title="Reset to Figure 1b">Reset</button>
+            </div>
+            <span class="sr-only" id="directions">Full data ranks h1, h2, h3, h4 from best to worst. Use the up and down arrow keys to move a distilled candidate, or select two to swap them. Escape cancels the selection.</span>
+            <span class="sr-only" role="status" id="example-status"></span>
+          </div>
+        </div>
+        <figcaption><a href="paper.pdf#page=2">Figure 1.</a> We train each candidate on full and distilled data, then rank the candidates by accuracy on the same test set. <span class="interactive">Reorder the candidates in (b) to see how ρ and the top choice change. </span>Panels (c) and (d) are schematic.</figcaption>
+      </figure>
+      <p>We built <strong>DataDistillBed</strong>, a testbed covering 13 distillation methods and five datasets from CIFAR-10 to ImageNet-1K. We trained over 270,000 networks. In our CNN experiments, distilled data beat full data only at small training budgets. They preserved hyperparameter rankings more faithfully than architecture rankings.</p>
+    </section>
+
+    <section id="accuracy">
+      <h2>Accuracy at matched training budgets</h2>
+      <p>At 50 images per class (IPC), the distillation method MTT shrinks CIFAR-100 from 50,000 training images to 5,000. Its <a href="paper.pdf#page=25">official evaluation</a> runs for 1,000 epochs. The model still processes five million images, as many as in 100 epochs on the full dataset.</p>
+      <p>At that budget, our best ConvNet reached <strong>46.8%</strong> test accuracy with MTT and <strong>59.7%</strong> with full data. With just one full-data epoch to spend, <a href="paper.pdf#page=26">MTT led by 7.2 percentage points</a>.</p>
+      <figure class="plate" id="budgets">
+        <a class="zoom" href="assets/figures/budgets.svg" aria-label="View full figure 3">
+          <img src="assets/figures/budgets.svg" width="3963" height="1441" loading="lazy"
+               alt="On CIFAR-10, CIFAR-100, ImageNette and Tiny-ImageNet, full data overtake distilled sets before the budget reaches 100 full-data epochs. On CIFAR-100 with ResNet-18, full data lead at every matched budget.">
+        </a>
+        <figcaption><a href="paper.pdf#page=6">Figure 3.</a> At each budget we train ten fixed configurations from scratch and report the best final test accuracy. Bars mark where distilled data lead. Triangles show official evaluation budgets. We count processed training images and exclude distillation and teacher costs.</figcaption>
+      </figure>
+      <p>On CIFAR-10, no distilled set led beyond about 3.8% of a 100-epoch full-data run. Across the four datasets, <a href="paper.pdf#page=25">32 of 36 official evaluation budgets</a> exceeded the range where a distilled set in the same family beat full data.</p>
+      <details id="recipes">
+        <summary>How much does the training recipe matter?</summary>
+        <p>We trained a ConvNet under the same 300 configurations for each of eight methods on CIFAR-10. Within any one method, the gap between the 10th and 90th percentiles of test accuracy was at least 32 percentage points. Across methods, the medians spanned just 18 points.</p>
+        <figure class="plate">
+          <a class="zoom" href="assets/figures/sensitivity.svg" aria-label="View full figure 2">
+            <img src="assets/figures/sensitivity.svg" width="3929" height="1327" loading="lazy"
+                 alt="Both accuracy and the order of the eight methods vary with the training configuration. FreD ranks first in 73% of configurations. The last panel shows agreement across configurations in 94 settings.">
+          </a>
+          <figcaption><a href="paper.pdf#page=5">Figure 2.</a> Panels (a) and (b) show ConvNet results at 10 images per class and 300 epochs. In (c), Kendall’s W measures how consistently different training configurations rank the methods. A value of 1 means unanimous agreement.</figcaption>
+        </figure>
+        <p>Full-data training is sensitive to these choices too. We <a href="paper.pdf#page=12">recommend</a> sharing at least ten randomly drawn configurations across methods, choosing the best on a validation split, and reporting both best and median accuracy along with the tuning budget.</p>
+      </details>
+    </section>
+
+    <section id="results">
+      <h2>Ranking consistency</h2>
+      <p>Now suppose we use MTT’s 5,000 synthetic images to choose a learning rate. The scores can all drop while the order stays the same. We call this agreement between rankings <em>consistency</em> and measure it with Spearman’s ρ. Identical rankings give ρ = 1.</p>
+      <p>In separate search experiments with <a id="mtt" href="paper.pdf#page=7">MTT on CIFAR-100</a>, ρ averaged 0.88 for hyperparameters and 0.44 for architectures. Across 13 methods on both CIFAR datasets at 50 images per class, the medians were <strong>0.83</strong> for hyperparameter optimization (HPO) and <strong>0.52</strong> for neural architecture search (NAS).</p>
+      <table class="medians">
+        <caption>Median ρ across 13 methods on CIFAR-10 and CIFAR-100</caption>
+        <thead>
+          <tr><th scope="col">Search space</th><th scope="col">IPC 1</th><th scope="col">IPC 10</th><th scope="col">IPC 50</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Hyperparameters</th><td>0.76</td><td>0.79</td><td>0.83</td></tr>
+          <tr><th scope="row">Architectures</th><td>0.17</td><td>0.31</td><td>0.52</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Each median covers the 26 method and dataset pairs in <a href="paper.pdf#page=7">Figure 4</a> and <a href="paper.pdf#page=8">Table 3</a>. For FreD and NCFM, IPC measures equivalent storage.</p>
+      <details class="interactive plot" id="methods">
+        <summary>Compare all 13 methods</summary>
+        <button type="button" class="copy-view" aria-label="Copy link to this method comparison" title="Copy link to this method comparison">
+          <svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copy link</span>
+        </button>
+        <div class="setting">
+          <span id="ipc-label">Images per class</span>
+          <div class="switch" role="group" aria-labelledby="ipc-label">
+            <button type="button" aria-pressed="false">1</button>
+            <button type="button" aria-pressed="false">10</button>
+            <button type="button" aria-pressed="true">50</button>
+          </div>
+        </div>
+        <div class="explorer">
+          <figure>
+            <div class="distribution" aria-hidden="true">
+              <div class="ruler">
+                <span>−0.5</span><span>0</span><span>0.5</span><span>1</span>
+              </div>
+              <div class="series" id="hpo">
+                <div>Hyperparameters <span>Median <b>0.83</b></span></div>
+                <div class="swarm"><i class="marker"></i></div>
+              </div>
+              <div class="series" id="nas">
+                <div>Architectures <span>Median <b>0.52</b></span></div>
+                <div class="swarm"><i class="marker"></i></div>
+              </div>
+              <div class="axis">Spearman’s ρ</div>
+              <div class="tooltip" hidden></div>
+            </div>
+            <div class="plot-key" aria-hidden="true"><span>CIFAR-10</span><span>CIFAR-100</span><span>Median</span></div>
+            <p id="medians" class="sr-only" aria-live="polite"></p>
+            <figcaption>
+              <span>Choose a method in the table to track it across IPC values.</span>
+              <button type="button" id="unpin" hidden></button>
+              <span id="method-values" aria-live="polite"></span>
+            </figcaption>
+          </figure>
+          <table>
+            <caption class="sr-only">Spearman correlations by method and dataset</caption>
+            <thead>
+              <tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">CIFAR-10</th><th colspan="2" scope="colgroup">CIFAR-100</th></tr>
+              <tr><th scope="col">HPO</th><th scope="col">NAS</th><th scope="col">HPO</th><th scope="col">NAS</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">HPO correlations average over the training lengths shared within each dataset and method family. For NAS, we rank NATS-Bench architectures within each augmentation setting before averaging the correlations.</p>
+      </details>
+      <figure class="plate">
+        <a class="zoom" href="assets/figures/consistency.svg" aria-label="View full figure 4">
+          <img src="assets/figures/consistency.svg" width="3937" height="1393" loading="lazy"
+               alt="Four panels show how HPO consistency changes from 1 to 10 to 50 images per class on both CIFAR datasets for ConvNet-based and ResNet-based methods. Most curves rise.">
+        </a>
+        <figcaption><a href="paper.pdf#page=7">Figure 4.</a> Hyperparameter rankings generally agree more closely as the number of images per class increases. Each curve represents one method, averaged over the training lengths shared within that panel.</figcaption>
+      </figure>
+    </section>
+
+    <section id="case-studies">
+      <h2>Case studies on ImageNet-1K</h2>
+      <p>We retraced two design decisions on ImageNet-1K. All eight EfficientNet variants scored lower when trained on distilled data. Yet with a teacher, all five distilled sets picked the same combination of depth and width as full data. For ConvNeXt, replacing BatchNorm with LayerNorm improved accuracy on full data and hurt it on all five distilled sets.</p>
+      <div class="supervision interactive" role="group" aria-label="Training on distilled data">
+        <button type="button" data-labels="teacher" aria-pressed="true">With a teacher</button>
+        <button type="button" data-labels="hard" aria-pressed="false">Hard labels only</button>
+      </div>
+      <div aria-live="polite">
+        <figure class="plate" id="teacher">
+          <a class="zoom" href="assets/figures/design.svg" aria-label="View full figure 5">
+            <img src="assets/figures/design.svg" width="3970" height="1639" loading="lazy"
+                 alt="The last step of ConvNeXt ranks first on full data and last on every distilled set. All six EfficientNet curves peak at C2.">
+          </a>
+          <figcaption><a href="paper.pdf#page=9">Figure 5.</a> Only the distilled runs use a teacher. All five recover C2, the best of eight EfficientNet configurations (1.10× depth, 1.35× width). With <a href="paper.pdf#page=29">hard labels alone</a>, only one recovers C2.</figcaption>
+        </figure>
+        <figure class="plate" id="hard" hidden>
+          <a class="zoom" href="assets/figures/design-hard.svg" aria-label="View full figure 11">
+            <img src="assets/figures/design-hard.svg" width="3970" height="1639" loading="lazy"
+                 alt="Without a teacher, all five distilled sets lose accuracy at the LayerNorm step. Only G-VBSM selects C2 for EfficientNet.">
+          </a>
+          <figcaption><a href="paper.pdf#page=29">Figure 11.</a> With hard labels, all five methods still lose accuracy at the LayerNorm step. Only G-VBSM selects C2. The full-data runs are the same as in Figure 5. The vertical scales differ.</figcaption>
+        </figure>
+      </div>
+      <details class="interactive ranks" id="rank-comparison">
+        <summary>Compare configuration ranks</summary>
+        <button type="button" class="copy-view" aria-label="Copy link to these rankings" title="Copy link to these rankings">
+          <svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copy link</span>
+        </button>
+        <div class="plot-controls">
+          <div class="choices" role="group" aria-label="Design process">
+            <button type="button" data-study="convnext" aria-pressed="true">ConvNeXt</button>
+            <button type="button" data-study="efficientnet" aria-pressed="false">EfficientNet</button>
+          </div>
+          <label class="setting"><span>Method</span>
+            <select id="method" aria-label="Distillation method">
+              <option>CV-DD</option>
+              <option>G-VBSM</option>
+              <option>SC-DD</option>
+              <option>SRe²L</option>
+              <option>WMDD</option>
+            </select>
+          </label>
+        </div>
+        <div class="rank-summary">
+          <label id="ln-control"><input type="checkbox" id="layer-norm" checked> Include the LayerNorm step</label>
+          <span id="study-stat" role="status"><span>Spearman’s </span>ρ <b></b></span>
+        </div>
+        <div class="rank-head">
+          <span>Full data</span>
+          <label>Distilled data
+            <select id="rank-protocol" aria-label="Supervision on distilled data">
+              <option value="teacher">with a teacher</option>
+              <option value="hard">with hard labels</option>
+            </select>
+          </label>
+        </div>
+        <div class="rankings" aria-live="polite"></div>
+        <p class="note">Lines connect the same configuration across rankings by top-1 accuracy. We compute ρ from unrounded scores and assign tied scores their average rank.</p>
+      </details>
+    </section>
+
+    <section id="search">
+      <h2>Choosing a distilled dataset for search</h2>
+      <p>The most accurate dataset need not give the most faithful ranking. On CIFAR-100 at 10 images per class, mean test accuracy favored FreD over DC (18.7% vs. 13.7%). Consistency favored DC over FreD (ρ of 0.878 vs. 0.857). The two criteria disagreed on <strong>14 of 28</strong> method pairs in this setting.</p>
+      <figure class="plate">
+        <a class="zoom" href="assets/figures/accuracy.svg" aria-label="View full figure 6">
+          <img src="assets/figures/accuracy.svg" width="3960" height="1382" loading="lazy"
+               alt="Scatterplots of accuracy and rank correlation for ConvNet-based methods. On CIFAR-100 at 10 images per class, accuracy and consistency order 14 of the 28 method pairs differently.">
+        </a>
+        <figcaption><a href="paper.pdf#page=9">Figure 6.</a> In (a) through (d), we fix the training length within each dataset (350 epochs on CIFAR). Figure 4 averages across lengths. Large markers show means over three shared samples of configurations at 10 images per class. Panel (e) counts reversals among pairs of ConvNet-based methods.</figcaption>
+      </figure>
+    </section>
+
+    <section id="screening">
+      <h2>Screening candidates before full training</h2>
+      <p>The learning rate, optimizer and their interaction account for <a href="paper.pdf#page=11">most of the rank agreement</a>. We use this signal to rule out poor choices early. Our search ladder screens configurations first at 1 and then at 10 distilled images per class. We train the remaining candidates on full data for 20 epochs and the finalists for 100 epochs.</p>
+      <figure class="plate">
+        <a class="zoom" href="assets/figures/search.svg" aria-label="View full figure 9">
+          <img src="assets/figures/search.svg" width="3895" height="1502" loading="lazy"
+               alt="Simulated search regret drops as the compute budget increases. The distilled ladder has the lowest mean regret at every budget tested across 33 conditions.">
+        </a>
+        <figcaption><a href="paper.pdf#page=11">Figure 9.</a> In simulation, the distilled ladder matched the best full-data baselines at about half the search cost, excluding distillation. Regret measures the gap in full-data accuracy between the selected configuration and the best one in the pool. Lower is better.</figcaption>
+      </figure>
+      <p>We returned to CIFAR-100 for a live search. With a budget of five full training runs, screening with MTT improved the ConvNet’s mean held-out accuracy by 4.47 percentage points over successive halving. How much of that gain required distillation?</p>
+      <table class="live">
+        <caption><a href="paper.pdf#page=34">Table 22.</a> Mean held-out accuracy (%) on CIFAR-100</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2">Search strategy</th><th scope="colgroup" colspan="2">ResNet-18 <span>(WMDD)</span></th><th scope="colgroup" colspan="2">ConvNet <span>(MTT)</span></th></tr>
+          <tr><th scope="col">B = 5</th><th scope="col">B = 15</th><th scope="col">B = 5</th><th scope="col">B = 15</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Random search</th><td>68.70</td><td>71.72</td><td>52.64</td><td>55.99</td></tr>
+          <tr><th scope="row">Successive halving</th><td>72.14</td><td>74.58</td><td>55.30</td><td>58.10</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="row">Distilled data</th><td>74.59</td><td>75.40</td><td>59.77</td><td>60.09</td></tr>
+          <tr><th scope="row">Random real subsets</th><td>74.65</td><td>75.67</td><td>59.70</td><td>60.09</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Each entry averages five pools of 300 configurations. One budget unit (B = 1) equals a 100-epoch full-data run. Budgets include selection and exclude one-time distillation and teacher training. Both screening strategies use the same teacher for ResNet-18 and hard labels for ConvNet.</p>
+      <p>Screening with random real subsets came within 0.07 points of MTT at that budget. Across both networks and budgets, the two screening strategies differed by at most 0.27 points. In this experiment, screening on a small dataset helped, and sampling real images worked about as well as distilling them.</p>
+    </section>
+
+    <section id="resources">
+      <h2>Code and data</h2>
+      <p>The <a href="https://github.com/Namelessness5/datadistillbed#setup">GitHub repository</a> includes examples for training models and comparing rankings. The <a href="https://huggingface.co/datasets/Passenger555/datadistillbed">Hugging Face dataset</a> contains 544,610 distilled images and 15 ResNet-18 teachers.</p>
+    </section>
+
+    <section id="citation">
+      <div class="cite-head">
+        <h2>Citation</h2>
+        <button class="interactive" type="button" id="copy-bib">
+          <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX
+        </button>
+      </div>
+      <pre><code id="bibtex">@inproceedings{duan2027consistency,
+  title     = {In Search of Lost Consistency in Dataset Distillation},
+  author    = {Duan, Dingcheng and Liu, Haoyang and Zhou, Weichen and
+               Zhu, Kaijie and Xia, Yilin and Vasconcelos, Nuno and Li, Yijiang},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}</code></pre>
+    </section>
+  </main>
+  <footer>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+    <button class="interactive" id="share" type="button">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2M7 7l5-5 5 5M5 10H4a1 1 0 0 0-1 1v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a1 1 0 0 0-1-1h-1"/></svg>
+      Share project
+    </button>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="view-title">
+    <div class="view-tools">
+      <strong id="view-title"></strong>
+      <button type="button" id="magnify">Zoom in</button>
+      <a id="source">Open SVG</a>
+      <button type="button" id="close" aria-label="Close figure" autofocus>×</button>
+    </div>
+    <div class="view-image" tabindex="0" role="region" aria-label="Enlarged figure"><img alt=""></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
